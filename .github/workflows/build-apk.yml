@@ -1,0 +1,40 @@
+name: Build PPAY APK
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Extract archive
+        run: |
+          unzip -o ppay-fresh.zip -d work
+          ls -la work/ppay-fresh
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Build Android APK
+        run: |
+          cd work/ppay-fresh
+          npm install
+          npx cap add android
+          npx cap sync android
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleDebug
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ppay-gateway-apk
+          path: work/ppay-fresh/android/app/build/outputs/apk/debug/app-debug.apk
