@@ -28,6 +28,7 @@ jobs:
       - name: Build Android APK
         run: |
           cd work/ppay-build
+          npm install --no-save @capacitor/cli@^6.0.0
           npm install
           npx cap add android
           npx cap sync android
