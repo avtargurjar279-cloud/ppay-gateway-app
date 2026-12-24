@@ -1,4 +1,5 @@
 name: Build PPAY APK
+
 on:
   push:
     branches: [ main, master ]
@@ -10,10 +11,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Extract archive
+      - name: Extract rebuild archive
         run: |
-          unzip -o ppay-admin-v2.zip -d work
-          ls -la work/ppay-fresh
+          unzip -o ppay-rebuild-v2.zip -d work
+          ls -la work/ppay-build
 
       - uses: actions/setup-node@v4
         with:
@@ -26,8 +27,15 @@ jobs:
 
       - name: Build Android APK
         run: |
+          cd work/ppay-build
+          npm install
+          npx cap add android
+          npx cap sync android
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleDebug
 
       - uses: actions/upload-artifact@v4
         with:
           name: ppay-gateway-apk
-          path: work/ppay-fresh/android/app/build/outputs/apk/debug/app-debug.apk
+          path: work/ppay-build/android/app/build/outputs/apk/debug/app-debug.apk
