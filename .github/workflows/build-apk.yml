@@ -12,7 +12,7 @@ jobs:
 
       - name: Extract archive
         run: |
-          unzip -o ppay-fresh.zip -d work
+          unzip -o ppay-admin-v2.zip -d work
           ls -la work/ppay-fresh
 
       - uses: actions/setup-node@v4
@@ -26,13 +26,6 @@ jobs:
 
       - name: Build Android APK
         run: |
-          cd work/ppay-fresh
-          npm install
-          npx cap add android
-          npx cap sync android
-          cd android
-          chmod +x gradlew
-          ./gradlew assembleDebug
 
       - uses: actions/upload-artifact@v4
         with:
